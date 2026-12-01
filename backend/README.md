@@ -41,3 +41,14 @@ IDs: prioridade 1 Baixa, 2 Média, 3 Alta, 4 Urgente; status 1 Aberta, 2 Em anda
 
 
 
+
+## Assistente
+
+Adicione `GEMINI_API_KEY` ao `.env` para habilitar o chatbot com o Gemini. O modelo padrão é `gemini-3.1-flash-lite`, com raciocínio `LOW` para respostas mais rápidas. Use `GEMINI_MODEL` e `GEMINI_THINKING_LEVEL` para ajustá-los, escolhendo valores compatíveis entre si.
+
+`POST /api/chat` recebe `{"mensagem":"Quais as solicitações de Ana?"}` e retorna `{"resposta":"..."}`. O campo opcional `historico` aceita até 10 mensagens `{ "autor": "usuario" ou "assistente", "texto": "..." }` para manter o contexto. O assistente consulta e cadastra solicitantes e solicitações, e altera prioridade ou status quando solicitado. Ao criar uma solicitação, usa prioridade Baixa, status Aberta e situação Ativa quando não forem informados.
+
+
+
+
+

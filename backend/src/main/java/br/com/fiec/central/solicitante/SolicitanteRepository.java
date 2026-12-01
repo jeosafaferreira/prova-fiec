@@ -32,6 +32,18 @@ public class SolicitanteRepository {
         .findFirst();
     }
 
+    public List<SolicitanteDto.Resposta> buscarPorNome(String nome) {
+        return jdbc.query("""
+            SELECT id,
+                   nome,
+                   telefone
+            FROM solicitante
+            WHERE POSITION(LOWER(translate(?, 'áàâãäéèêëíìîïóòôõöúùûüçÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇ', 'aaaaaeeeeiiiiooooouuuucAAAAAEEEEIIIIOOOOOUUUUC'))
+                         IN LOWER(translate(nome, 'áàâãäéèêëíìîïóòôõöúùûüçÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇ', 'aaaaaeeeeiiiiooooouuuucAAAAAEEEEIIIIOOOOOUUUUC'))) > 0
+            ORDER BY nome, id
+            LIMIT 21
+            """, (rs, numero) -> new SolicitanteDto.Resposta(rs.getLong("id"), rs.getString("nome"), rs.getString("telefone")), nome);
+    }
     public boolean existe(Long id) {
         return Boolean.TRUE.equals(jdbc.queryForObject("SELECT EXISTS (SELECT 1 FROM solicitante WHERE id = ?)", Boolean.class, id));
     }

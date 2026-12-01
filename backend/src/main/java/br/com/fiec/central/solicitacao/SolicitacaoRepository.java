@@ -50,6 +50,17 @@ public class SolicitacaoRepository {
         return jdbc.query(CONSULTA_BASE + " WHERE s.id = ?", this::mapear, id).stream().findFirst();
     }
 
+    public List<SolicitacaoDto.Resposta> listarPorSolicitante(Long solicitanteId) {
+        return jdbc.query(CONSULTA_BASE + " WHERE p.id = ? ORDER BY s.id", this::mapear, solicitanteId);
+    }
+
+    public int alterarPrioridade(Long id, Long prioridade) {
+        return jdbc.update("UPDATE solicitacao SET prioridade = ?, atualizado_em = CURRENT_TIMESTAMP WHERE id = ?", prioridade, id);
+    }
+
+    public int alterarStatus(Long id, Long status) {
+        return jdbc.update("UPDATE solicitacao SET status = ?, atualizado_em = CURRENT_TIMESTAMP WHERE id = ?", status, id);
+    }
     public boolean existe(Long id) {
         return Boolean.TRUE.equals(jdbc.queryForObject("SELECT EXISTS (SELECT 1 FROM solicitacao WHERE id = ?)", Boolean.class, id));
     }
@@ -106,4 +117,5 @@ public class SolicitacaoRepository {
         );
     }
 }
+
 

@@ -61,6 +61,28 @@ public class SolicitacaoService {
         solicitacaoRepository.excluir(id);
     }
 
+    public List<SolicitacaoDto.Resposta> listarPorSolicitante(Long solicitanteId) {
+        validarReferencia(solicitantesRepository.existe(solicitanteId), "solicitante", solicitanteId, HttpStatus.BAD_REQUEST);
+        return solicitacaoRepository.listarPorSolicitante(solicitanteId);
+    }
+
+    @Transactional
+    public SolicitacaoDto.Resposta alterarPrioridade(Long id, Long prioridade) {
+        validarReferencia(prioridadesRepository.existe(prioridade), "prioridade", prioridade, HttpStatus.BAD_REQUEST);
+        if (solicitacaoRepository.alterarPrioridade(id, prioridade) == 0) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Solicitação não encontrada");
+        }
+        return buscar(id);
+    }
+
+    @Transactional
+    public SolicitacaoDto.Resposta alterarStatus(Long id, Long status) {
+        validarReferencia(statusRepository.existe(status), "status", status, HttpStatus.BAD_REQUEST);
+        if (solicitacaoRepository.alterarStatus(id, status) == 0) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Solicitação não encontrada");
+        }
+        return buscar(id);
+    }
     private void validarReferencias(SolicitacaoDto.Dados dados) {
         validarReferencia(solicitantesRepository.existe(dados.solicitante()), "solicitante", dados.solicitante(), HttpStatus.BAD_REQUEST);
         validarReferencia(prioridadesRepository.existe(dados.prioridade()), "prioridade", dados.prioridade(), HttpStatus.BAD_REQUEST);
@@ -74,6 +96,7 @@ public class SolicitacaoService {
         }
     }
 }
+
 
 
 

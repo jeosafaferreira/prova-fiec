@@ -12,8 +12,11 @@ export default async function api(path, options = {}) {
     } catch {
       // A resposta pode não conter JSON.
     }
-    throw new Error(message);
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
   }
 
   return response.status === 204 ? null : response.json();
 }
+

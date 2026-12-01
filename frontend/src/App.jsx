@@ -6,6 +6,7 @@ import AppModal from './components/AppModal';
 import Login from './features/auth/Login';
 import RequestTable from './features/requests/RequestTable';
 import RequesterTable from './features/requesters/RequesterTable';
+import Chat from './features/chat/Chat';
 
 const initialData = { requests: [], requesters: [], priorities: [], statuses: [], situations: [] };
 
@@ -55,7 +56,10 @@ export default function App() {
       await api(`/${resource}/${modal.item.id}`, { method: 'DELETE' });
       saved(modal.kind === 'request' ? 'Solicitação excluída.' : 'Solicitante excluído.');
     } catch (err) {
-      setModal({ ...modal, error: err.message });
+      const message = modal.kind === 'requester' && err.status === 409
+        ? 'Não é possível excluir este solicitante porque ele possui solicitações vinculadas.'
+        : err.message;
+      setModal({ ...modal, error: message });
     } finally {
       setDeleting(false);
     }
@@ -82,7 +86,7 @@ export default function App() {
   return (
     <div className="simple-app">
       <header className="simple-header">
-        <strong>Central de Serviços</strong>
+        <strong>Central de Serviços - FIEC</strong>
         <nav aria-label="Navegação principal">
           <button className={page === 'requests' ? 'selected' : ''} onClick={() => navigate('requests')}>Solicitações</button>
           <button className={page === 'requesters' ? 'selected' : ''} onClick={() => navigate('requesters')}>Solicitantes</button>
@@ -116,6 +120,7 @@ export default function App() {
             : <RequesterTable requesters={filtered} error={error} onModal={setModal} />}
         </section>
       </main>
+      <Chat onResponse={load} />
       <Snackbar open={Boolean(notification)} autoHideDuration={6000} onClose={() => setNotification('')} anchorOrigin={{ vertical: 'top', horizontal: 'right' }}>
         <Alert severity="success" variant="filled" onClose={() => setNotification('')} role="status">{notification}</Alert>
       </Snackbar>
@@ -123,3 +128,7 @@ export default function App() {
     </div>
   );
 }
+
+
+
+

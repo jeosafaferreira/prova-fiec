@@ -76,7 +76,7 @@ input, textarea, select {
   color: #202238;
   font-size: 1rem;
 }
-input::placeholder, textarea::placeholder { color: #767676; opacity: 1; font-weight: 400; }
+input::placeholder, textarea::placeholder { color: #9296a1; opacity: 1; font-weight: 400; }
 textarea { resize: vertical; }
 .select-wrap { position: relative; display: block; }
 .select-wrap select { appearance: none; padding-right: 35px; }
@@ -248,4 +248,7 @@ tbody tr:hover { background-color: #eeedf8; }
   .simple-main { padding: 24px 16px; }
   .simple-main .page-heading { align-items: flex-start; }
 }
+
+
+.login-card h1 { text-align: left; }
 

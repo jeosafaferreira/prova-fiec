@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "Central de serviços",
+    "description": "CRUD de solicitações da central de serviços.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar solicitações",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/requests"
+      }
+    },
+    {
+      "name": "Buscar solicitação",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/requests/{{id}}"
+      }
+    },
+    {
+      "name": "Criar solicitação",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Falha no computador\",\n  \"descricao\": \"O computador não liga\",\n  \"solicitante\": 1,\n  \"prioridade\": 2,\n  \"status\": 1,\n  \"situacao\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/requests"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set('id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Substituir solicitação",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Falha na impressora\",\n  \"descricao\": \"A impressora não imprime\",\n  \"solicitante\": 1,\n  \"prioridade\": 3,\n  \"status\": 2,\n  \"situacao\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/requests/{{id}}"
+      }
+    },
+    {
+      "name": "Excluir solicitação",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/requests/{{id}}"
+      }
+    },
+    {
+      "name": "Listar prioridades",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/priorities"
+      }
+    },
+    {
+      "name": "Listar status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/statuses"
+      }
+    },
+    {
+      "name": "Listar situações",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/situations"
+      }
+    },
+    {
+      "name": "Listar solicitantes",
+      "request": {
+        "url": "{{baseUrl}}/api/requesters",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "Criar solicitante",
+      "request": {
+        "header": [
+          {
+            "value": "application/json",
+            "key": "Content-Type"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"nome\": \"Ana\", \"telefone\": \"85999999999\" }"
+        },
+        "url": "{{baseUrl}}/api/requesters"
+      }
+    },
+    {
+      "name": "Buscar solicitante",
+      "request": {
+        "url": "{{baseUrl}}/api/requesters/1",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "Atualizar solicitante",
+      "request": {
+        "header": [
+          {
+            "value": "application/json",
+            "key": "Content-Type"
+          }
+        ],
+        "method": "PUT",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"nome\": \"Ana Silva\", \"telefone\": \"85999999999\" }"
+        },
+        "url": "{{baseUrl}}/api/requesters/1"
+      }
+    },
+    {
+      "name": "Excluir solicitante",
+      "request": {
+        "url": "{{baseUrl}}/api/requesters/1",
+        "method": "DELETE"
+      }
+    }
+  ]
+}

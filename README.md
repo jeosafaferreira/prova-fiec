@@ -4,6 +4,8 @@
 
 Aplicação para gerenciar solicitações de serviço, com assistente integrado ao Gemini.
 
-## Demonstração
+## Demonstração da Aplicação
+https://github.com/user-attachments/assets/59cd09a0-3903-462d-8c91-37ec52e41890
 
-<!-- Adicione o vídeo de demonstração aqui. -->
+## ChatBot (Gemini 3.1 Flash-Lite)
+https://github.com/user-attachments/assets/51616926-4ab2-4fb1-a732-5c913d784a2d
